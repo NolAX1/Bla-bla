@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#120d25">
+<title>Halay Meydanı — TikTok Live</title>
+<style>
+:root{--bg:#100b20;--panel:#211638;--pink:#ff4fa3;--gold:#ffd166;--cyan:#65e7ff;--text:#fff8f1}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 0%,#42205c,#100b20 60%);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:14px 16px;text-align:center} h1{margin:0;font-size:clamp(24px,6vw,38px);letter-spacing:1px} header p{margin:4px 0;color:#d8c8ed;font-size:13px}
+.wrap{max-width:980px;margin:auto;padding:0 12px 24px}
+.stage{position:relative;overflow:hidden;border:2px solid #70418e;border-radius:22px;background:linear-gradient(#24183c,#39204d 58%,#151027 59%);min-height:330px;box-shadow:0 12px 40px #0008}
+.lights{position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 70px,#ffffff08 72px 74px);animation:lights 5s linear infinite}
+@keyframes lights{to{background-position:200px 0}}
+.moon{position:absolute;width:110px;height:110px;border-radius:50%;background:#ffe7a6;filter:blur(1px);opacity:.9;right:9%;top:24px;box-shadow:0 0 55px #ffd16699}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:43px 43px;opacity:.25}
+.floor{position:absolute;bottom:0;height:40%;width:100%;background:repeating-linear-gradient(90deg,#261a36 0 45px,#352044 46px 90px);border-top:4px solid #ffcf6b}
+#dancers{position:absolute;inset:0 0 28px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,2vw,18px);padding:0 6px 12px}
+.dancer{width:clamp(38px,9vw,76px);height:160px;position:relative;transform-origin:50% 100%;animation:dance .62s ease-in-out infinite alternate}
+.dancer:nth-child(2n){animation-delay:-.31s}.dancer:nth-child(3n){animation-delay:-.15s}
+@keyframes dance{0%{transform:rotate(-9deg) translateY(0)}100%{transform:rotate(9deg) translateY(-13px)}}
+.head{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:31px;height:31px;border-radius:50%;background:#f2b98c;border:3px solid #26152f}
+.body{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:39px;height:69px;border-radius:13px 13px 8px 8px;background:var(--shirt);border:2px solid #24142f}
+.sash{position:absolute;top:53px;left:12%;width:78%;height:9px;background:#ffd166;transform:rotate(-15deg)}
+.arm{position:absolute;top:47px;width:42px;height:10px;border-radius:10px;background:#f2b98c;transform-origin:5px 5px}
+.arm.left{left:-9px;transform:rotate(-38deg)}.arm.right{right:-9px;transform:rotate(38deg)}
+.leg{position:absolute;top:100px;width:12px;height:54px;background:#252037;border-radius:8px;transform-origin:50% 0}
+.leg.left{left:18px;transform:rotate(8deg)}.leg.right{right:18px;transform:rotate(-8deg)}
+.dancer.leader .body{background:#d93c83}.dancer.leader:after{content:"★";position:absolute;top:-8px;left:50%;transform:translateX(-50%);color:#ffe17a}
+#floaties{position:absolute;inset:0;pointer-events:none}
+.float{position:absolute;bottom:30px;font-size:27px;animation:floatup 2.5s ease-out forwards;text-shadow:0 2px 8px #000}
+@keyframes floatup{to{transform:translateY(-280px) scale(1.35);opacity:0}}
+.banner{position:absolute;top:12px;left:12px;background:#e83e87;border-radius:30px;padding:6px 11px;font-size:12px;font-weight:800;box-shadow:0 3px 12px #0007}
+.counter{position:absolute;top:12px;right:12px;background:#100b20bb;border:1px solid #ffffff33;border-radius:30px;padding:6px 10px;font-size:12px}
+.panel{margin-top:12px;background:#211638;border:1px solid #67417f;border-radius:18px;padding:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#130e25;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:21px;color:var(--gold)}.stat span{font-size:11px;color:#cdbddd}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+button,select{border:0;border-radius:12px;padding:12px 10px;font-weight:750;font-size:13px;color:#180e24;background:linear-gradient(135deg,#ffd166,#ff9f6e);cursor:pointer;min-height:44px}
+button.secondary{background:#392653;color:#fff;border:1px solid #775395}button.pink{background:linear-gradient(135deg,#ff4fa3,#c65cff);color:white}
+button:active{transform:scale(.98)}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.gift{background:#160f29;border:1px solid #4d3564;border-radius:12px;padding:8px 3px;text-align:center;font-size:11px}
+.gift strong{display:block;font-size:23px}.gift small{color:#d7c5e8}
+.log{height:125px;overflow:auto;background:#130e25;border-radius:12px;padding:8px;font-size:12px;color:#eadcf7}
+.log div{padding:4px;border-bottom:1px solid #ffffff12}
+.note{font-size:11px;color:#cbb9dc;line-height:1.5;margin:9px 2px 0}
+@media(min-width:700px){.controls{grid-template-columns:repeat(4,1fr)}.stage{min-height:430px}.dancer{height:205px}.head{width:39px;height:39px}.body{top:46px;width:48px;height:90px}.arm{top:58px;width:53px}.leg{top:132px;height:66px}.leg.left{left:21px}.leg.right{right:21px}}
+</style>
+</head>
+<body>
+<header><h1>🎉 HALAY MEYDANI</h1><p>TikTok LIVE için hareketli 2D halay oyunu</p></header>
+<div class="wrap">
+ <section class="stage">
+  <div class="lights"></div><div class="stars"></div><div class="moon"></div>
+  <div class="banner">🔴 CANLI HALAY</div><div class="counter">💃 Halayda: <b id="count">5</b></div>
+  <div id="dancers"></div><div class="floor"></div><div id="floaties"></div>
+ </section>
+ <section class="panel">
+  <div class="stats">
+   <div class="stat"><b id="followers">0</b><span>Yeni takipçi</span></div>
+   <div class="stat"><b id="likes">0</b><span>Beğeni</span></div>
+   <div class="stat"><b id="giftCount">0</b><span>Hediye</span></div>
+  </div>
+  <div class="controls">
+   <button id="start">▶ Halayı Başlat / Müzik</button>
+   <button class="secondary" id="stop">Ⅱ Durdur</button>
+   <button class="pink" id="follow">＋ Takipçi Ekle (test)</button>
+   <button class="secondary" id="like">♥ 10 Beğeni (test)</button>
+   <button class="secondary" id="speed">⚡ Halayı Hızlandır</button>
+   <button class="secondary" id="reset">↻ Sıfırla</button>
+  </div>
+  <p class="note"><b>Hediyeler:</b> Test etmek için aşağıdaki hediye simgelerine dokun. Her hediye ekranda görünür ve halaya yeni dansçı/efekt ekler.</p>
+  <div class="gifts" id="giftGrid">
+   <div class="gift" data-gift="Gül" data-icon="🌹"><strong>🌹</strong>Gül<small> +1 dansçı</small></div>
+   <div class="gift" data-gift="Kalp" data-icon="💗"><strong>💗</strong>Kalp<small> +1 dansçı</small></div>
+   <div class="gift" data-gift="Parmak Kalp" data-icon="🫰"><strong>🫰</strong>Parmak Kalp<small> +1 dansçı</small></div>
+   <div class="gift" data-gift="Çiçek" data-icon="🌼"><strong>🌼</strong>Çiçek<small> +1 dansçı</small></div>
+   <div class="gift" data-gift=" konfeti" data-icon="🎉"><strong>🎉</strong>Konfeti<small> efekt</small></div>
+   <div class="gift" data-gift="Müzik" data-icon="🎵"><strong>🎵</strong>Müzik<small> ritim</small></div>
+   <div class="gift" data-gift="Taç" data-icon="👑"><strong>👑</strong>Taç<small> lider efekti</small></div>
+   <div class="gift" data-gift="Aslan" data-icon="🦁"><strong>🦁</strong>Aslan<small> +3 dansçı</small></div>
+  </div>
+ </section>
+ <section class="panel">
+  <b>📣 Canlı etkinlik akışı</b>
+  <div class="log" id="log"><div>Halay meydanına hoş geldin! Müziği başlatmak için butona dokun.</div></div>
+  <p class="note">Bu sürümde butonlar demo/test içindir. Gerçek TikTok LIVE takipçi, beğeni ve hediye olaylarının gelmesi için TikTok LIVE etkinliklerini oyuna aktaran bir bağlantı servisi gerekir. Bağlantı gelince <code>window.postMessage({type:"tiktok",event:"gift",giftName:"Rose",count:1})</code> biçiminde olay gönderilebilir.</p>
+ </section>
+</div>
+<script>
+const dancers=document.getElementById('dancers'), logBox=document.getElementById('log');
+let dancerCount=5, followers=0, likes=0, giftCount=0, running=false, audioCtx=null, master=null, beatTimer=null, tempo=118;
+const shirts=['#e94f91','#45c5d8','#8e6bdb','#e6a23c','#58b879','#e66b5c'];
+function drawDancers(){dancers.innerHTML='';for(let i=0;i<dancerCount;i++){let d=document.createElement('div');d.className='dancer'+(i===0?' leader':'');d.style.setProperty('--shirt',shirts[i%shirts.length]);d.style.animationDuration=(60/tempo)+'s';d.innerHTML='<div class="head"></div><div class="body"><div class="sash"></div></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div>';dancers.appendChild(d)}document.getElementById('count').textContent=dancerCount}
+function log(t){let e=document.createElement('div');e.textContent=t;logBox.prepend(e);while(logBox.children.length>30)logBox.lastChild.remove()}
+function pop(icon){let f=document.createElement('div');f.className='float';f.textContent=icon;f.style.left=(12+Math.random()*76)+'%';document.getElementById('floaties').appendChild(f);setTimeout(()=>f.remove(),2600)}
+function update(){document.getElementById('followers').textContent=followers;document.getElementById('likes').textContent=likes;document.getElementById('giftCount').textContent=giftCount}
+function addDancers(n){dancerCount=Math.min(28,dancerCount+n);drawDancers()}
+function gift(name,icon){giftCount++;let n=name==='Aslan'?3:(['Gül','Kalp','Parmak Kalp','Çiçek'].includes(name)?1:0);if(n)addDancers(n);if(name==='Taç')pop('👑✨');else if(name==='Konfeti'){for(let i=0;i<8;i++)setTimeout(()=>pop(['🎉','✨','🎊'][i%3]),i*90)}else pop(icon);log('🎁 '+name+' hediyesi geldi!'+(n?' Halaya '+n+' kişi katıldı.':''));update()}
+document.getElementById('giftGrid').addEventListener('click',e=>{let g=e.target.closest('.gift');if(g)gift(g.dataset.gift.trim(),g.dataset.icon)});
+document.getElementById('follow').onclick=()=>{followers++;addDancers(1);pop('💃');log('➕ Yeni takipçi katıldı, halaya 1 kişi eklendi!');update()};
+document.getElementById('like').onclick=()=>{likes+=10;pop('❤️');log('♥ 10 beğeni geldi!');update()};
+document.getElementById('speed').onclick=()=>{tempo=Math.min(190,tempo+12);drawDancers();if(running){stopMusic();startMusic()}log('⚡ Tempo: '+tempo+' BPM')};
+document.getElementById('reset').onclick=()=>{followers=0;likes=0;giftCount=0;dancerCount=5;tempo=118;drawDancers();update();log('Oyun sıfırlandı.')};
+function tone(freq,dur,vol,type='sine',when=0){if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime+when);g.gain.setValueAtTime(.0001,audioCtx.currentTime+when);g.gain.exponentialRampToValueAtTime(vol,audioCtx.currentTime+when+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+when+dur);o.connect(g);g.connect(master);o.start(audioCtx.currentTime+when);o.stop(audioCtx.currentTime+when+dur+.03)}
+function drum(when){tone(95,.16,.28,'sine',when);tone(170,.07,.10,'triangle',when+.02)}
+function startMusic(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.22;master.connect(audioCtx.destination)}audioCtx.resume();running=true;let step=0;const tick=()=>{if(!running)return;let t=audioCtx.currentTime+.03;drum(0);tone(step%4===0?440:330,.12,.08,'triangle',0);if(step%2===1)tone(660,.06,.035,'sine',.12);step++;beatTimer=setTimeout(tick,60000/tempo/2)};tick()}
+function stopMusic(){running=false;clearTimeout(beatTimer)}
+document.getElementById('start').onclick=()=>{if(!running){startMusic();log('🥁 Halay müziği başladı!');document.getElementById('start').textContent='▶ Müzik Çalıyor'}};document.getElementById('stop').onclick=()=>{stopMusic();log('Müzik durduruldu.');document.getElementById('start').textContent='▶ Halayı Başlat / Müzik'};
+window.addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='tiktok')return;const n=Math.max(1,Number(d.count)||1);if(d.event==='follow'){followers+=n;addDancers(n);log('➕ TikTok takipçisi geldi!');update()}else if(d.event==='like'){likes+=n;pop('❤️');update()}else if(d.event==='gift'){for(let i=0;i<Math.min(n,20);i++)gift(d.giftName||'Hediye',d.icon||'🎁')}});
+drawDancers();update();
+</script>
+</body></html>
